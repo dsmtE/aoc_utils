@@ -58,3 +58,20 @@ pub fn hash_cycles<T, K: Eq + std::hash::Hash>(
     }
     state
 }
+
+pub fn top_k_by<F, T, K>(values: impl IntoIterator<Item = T>, mut key: F, k: usize) -> Vec<T>
+where
+    F: FnMut(&T) -> K,
+    K: Ord
+{
+    let mut values_iter = values.into_iter();
+    let mut top_values = values_iter.by_ref().take(k).collect::<Vec<_>>();
+
+    for value in values_iter {
+        let smallest_idx = top_values.iter().position_min_by_key(|&x| key(x)).unwrap();
+        if key(&value) > key(&top_values[smallest_idx]) {
+            top_values[smallest_idx] = value;
+        }
+    }
+    top_values
+}
