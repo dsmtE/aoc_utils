@@ -8,6 +8,9 @@ pub mod cartesian;
 pub mod graphs;
 pub mod num;
 pub mod grid;
+pub mod runner;
+
+mod macros;
 
 use itertools::Itertools;
 
@@ -15,10 +18,8 @@ pub use aoc_utils_proc_macro::*;
 
 use num::integer::Integer;
 
-#[macro_export]
-macro_rules! get_input { () => (
-    include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/inputs/", env!("CARGO_BIN_NAME"), ".txt"))
-)}
+#[cfg(feature = "cli")]
+pub mod cli;
 
 pub fn shoelace_area(points: &[(i64, i64)]) -> i64 {
     points.into_iter().circular_tuple_windows().map(|((x1, y1), (x2, y2))| {
