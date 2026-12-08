@@ -9,6 +9,7 @@ pub mod graphs;
 pub mod num;
 pub mod grid;
 pub mod runner;
+pub mod debug_iter;
 
 mod macros;
 
